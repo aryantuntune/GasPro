@@ -1,0 +1,152 @@
+// ========================================
+// SV (Subscription Voucher) System Models
+// ========================================
+
+// Parameter Master for hierarchical configurations
+model APP_MAST_SVParameters {
+  CompanyCode Int
+  BranchCode Int
+  ParameterID BigInt @default(autoincrement())
+  ParameterType String @db.VarChar(50) // e.g., 'CYLINDER_TYPE', 'CONNECTION_OPTION', 'STOVE_TYPE'
+  ParameterCode String @db.VarChar(50) // e.g., '14.2KG', 'WITH_STOVE_DBC'
+  ParameterName String @db.VarChar(200) // Display name
+  ParentParameterID BigInt? // For hierarchical structure
+  ProductID Int? // Link to product if applicable
+  BasePrice Decimal? @db.Decimal(14, 2) // Base price for this parameter
+  Quantity Int? // Default quantity (e.g., 2 for DBC)
+  IsActive Boolean @default(true)
+  DisplayOrder Int? // Order in UI
+  ConfigJSON String? @db.Text // Additional JSON config for flexibility
+  createdid String? @db.VarChar(10)
+  createddate DateTime?
+  updatedid String? @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, ParameterID])
+  @@map("APP_MAST_SVParameters")
+}
+
+// Subscription Voucher Master
+model APP_TRANS_SubscriptionVouchers {
+  CompanyCode Int
+  BranchCode Int
+  SVID BigInt @default(autoincrement())
+  SVNumber String? @db.VarChar(50) // Auto-generated SV number
+  SVDate DateTime
+  ConsumerID Int? // Link to consumer after creation
+  ConsumerNumber String? @db.VarChar(50) // Display number
+
+  // Consumer Details
+  ConsumerName String @db.VarChar(100)
+  MobileNumber1 String? @db.VarChar(25)
+  MobileNumber2 String? @db.VarChar(25)
+  AddressLine1 String? @db.VarChar(100)
+  AddressLine2 String? @db.VarChar(100)
+  AddressLine3 String? @db.VarChar(100)
+  Taluka String? @db.VarChar(50)
+  PinCode String? @db.VarChar(10)
+  State String? @db.VarChar(50)
+  AadharCardNumber String? @db.VarChar(20)
+  PanCardNumber String? @db.VarChar(20)
+
+  // SV Configuration
+  CylinderTypeParameterID BigInt // Selected cylinder type
+  ConnectionOptionParameterID BigInt // Selected connection option
+
+  // Bill Totals
+  SubTotal Decimal @db.Decimal(14, 2)
+  TaxAmount Decimal @db.Decimal(14, 2)
+  TotalAmount Decimal @db.Decimal(14, 2)
+
+  // Payment Info
+  PaymentStatus String @db.VarChar(20) // 'PENDING', 'PAID', 'PARTIAL'
+  PaymentMethod String? @db.VarChar(20) // 'UPI', 'BANK', 'CASH'
+  TransactionID String? @db.VarChar(100)
+  BankAccountID BigInt? // Link to bank account ledger
+  StaffID Int? // Staff who received cash
+
+  // Status
+  Status String @db.VarChar(20) @default("DRAFT") // 'DRAFT', 'COMPLETED', 'CANCELLED'
+
+  createdid String? @db.VarChar(10)
+  createddate DateTime?
+  updatedid String? @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, SVID])
+  @@map("APP_TRANS_SubscriptionVouchers")
+}
+
+// SV Bill Line Items
+model APP_TRANS_SVBillItems {
+  CompanyCode Int
+  BranchCode Int
+  SVID BigInt
+  LineItemID Int
+  ItemDescription String @db.VarChar(200)
+  ItemType String @db.VarChar(50) // 'STOVE', 'CYLINDER_DEPOSIT', 'CYLINDER_REFILL', 'REGULATOR', etc.
+  ProductID Int? // Link to product if applicable
+  Quantity Int @default(1)
+  Rate Decimal @db.Decimal(14, 2)
+  Amount Decimal @db.Decimal(14, 2)
+  TaxRate Decimal? @db.Decimal(5, 2)
+  TaxAmount Decimal? @db.Decimal(14, 2)
+  TotalAmount Decimal @db.Decimal(14, 2)
+
+  createdid String? @db.VarChar(10)
+  createddate DateTime?
+
+  @@id([CompanyCode, BranchCode, SVID, LineItemID])
+  @@map("APP_TRANS_SVBillItems")
+}
+
+// Product Master extension (add flag to existing products)
+// Note: This will be added as a migration to existing APP_MAST_Products table
+// ALTER TABLE "APP_MAST_Products" ADD COLUMN "IsCylinderType" Boolean DEFAULT false;
+// ALTER TABLE "APP_MAST_Products" ADD COLUMN "CylinderCategory" VARCHAR(50);
+
+// Staff Master reference (if not exists)
+model APP_MAST_Staff {
+  CompanyCode Int
+  BranchCode Int
+  StaffID Int @default(autoincrement())
+  StaffName String @db.VarChar(100)
+  StaffCode String? @db.VarChar(50)
+  MobileNumber String? @db.VarChar(25)
+  Email String? @db.VarChar(100)
+  Designation String? @db.VarChar(50)
+  JoiningDate DateTime?
+  AccCode BigInt? // Link to account ledger
+  AccName String? @db.VarChar(200)
+  IsActive Boolean @default(true)
+  createdid String? @db.VarChar(10)
+  createddate DateTime?
+  updatedid String? @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, StaffID])
+  @@map("APP_MAST_Staff")
+}
+
+// Bank Accounts Master (for payment tracking)
+model APP_MAST_BankAccounts {
+  CompanyCode Int
+  BranchCode Int
+  BankAccountID BigInt @default(autoincrement())
+  BankName String @db.VarChar(100)
+  AccountNumber String @db.VarChar(50)
+  AccountHolderName String? @db.VarChar(100)
+  IFSCCode String? @db.VarChar(20)
+  BranchName String? @db.VarChar(100)
+  AccountType String? @db.VarChar(20) // 'SAVINGS', 'CURRENT'
+  LedgerAccCode BigInt? // Link to accounts ledger
+  LedgerAccName String? @db.VarChar(200)
+  IsActive Boolean @default(true)
+  createdid String? @db.VarChar(10)
+  createddate DateTime?
+  updatedid String? @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, BankAccountID])
+  @@map("APP_MAST_BankAccounts")
+}

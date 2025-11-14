@@ -1,0 +1,114 @@
+# Sample Prisma Models from Generated Schema
+
+## Files Generated
+- schema.prisma (65KB) - Complete Prisma schema with all 94 models
+- SCHEMA_CONVERSION_SUMMARY.md - Detailed conversion documentation
+- all-tables.json - Intermediate extraction data
+- generate_prisma_schema.py - Conversion script
+- extract_all_tables.py - SQL parsing script
+
+## Location
+All files available at: c:\Users\aryan_x846cd2\Desktop\Tally Clone\
+
+## Key Model Examples
+
+### 1. Multi-tenant Master Data (Account_MAST_Accounts)
+Composite key: [CompanyCode, BranchCode, AccCode]
+- 18 columns including account details, opening/closing balances
+- GST tax configuration (GSTTax, HSNSAC, TaxType)
+- Audit fields (createdid, createddate, updatedid, updateddate)
+
+### 2. Consumer Management (APP_MAST_Consumers)
+Composite key: [CompanyCode, BranchCode, ConsumerID]
+- 36 columns for complete consumer profile
+- Cylinder and regulator holding tracking
+- Discount management (DiscPer, Disc)
+- GST details (VATTIN, CSTNo, GSTNumber)
+
+### 3. Product Catalog (APP_MAST_Products)
+Composite key: [CompanyCode, BranchCode, ProductID]
+- 41 columns for complete product definition
+- Stock tracking (OpeningStock, RecevingStock, ReturningStock, SystemStock)
+- Empty cylinder tracking (EmptyOpeningStock, etc.)
+- Multi-tax support (CGST, SGST, IGST, GST)
+- Pricing (PurchaseRate, SalesRate, Rebet)
+
+### 4. Sales Transactions (APP_TRANS_SalesTrans + SalesTransDetails)
+Header key: [CompanyCode, BranchCode, TrnNo]
+Detail key: [CompanyCode, BranchCode, TrnNo, TrnDetNo]
+- Complete sales transaction with header-detail pattern
+- Multi-level pricing (PurchaseRate, SalesRate, Rebet)
+- GST tax calculation and tracking
+- Payment mode integration
+- Delivery charge management
+
+### 5. User Management (SCTK_MAST_Users)
+Composite key: [CompanyCode, BranchCode, UserID]
+- User authentication and authorization
+- Group-based permissions
+- Parameter access levels
+- Keyboard type preferences
+
+## Type Mappings Applied
+
+### Numeric Types
+- numeric(18,0) → BigInt (transaction numbers, account codes)
+- numeric(17,0) → BigInt (area IDs, large numbers)
+- numeric(18,2) → Decimal @db.Decimal(18,2) (opening balances)
+- numeric(16,2) → Decimal @db.Decimal(16,2) (amounts)
+- numeric(14,2) → Decimal @db.Decimal(14,2) (rates, charges)
+- numeric(5,2) → Decimal @db.Decimal(5,2) (percentages, taxes)
+- int → Int
+
+### String Types
+- nvarchar(n) → String @db.VarChar(n)
+- varchar(n) → String @db.VarChar(n)
+- char(n) → String @db.Char(n)
+- nvarchar(max) → String @db.Text
+
+### Date Types
+- datetime → DateTime
+- smalldatetime → DateTime
+- date → DateTime @db.Date
+
+### Other Types
+- bit → Boolean
+- tinyint → Int @db.SmallInt
+- float → Float
+
+## Multi-Tenant Architecture
+
+### Pattern
+CompanyCode + BranchCode as first two PK columns enables:
+- Multiple companies in single database
+- Multiple branches per company
+- Data isolation at query level
+- Scalable SaaS architecture
+
+### Example Query Pattern
+```typescript
+// With Prisma Client
+const consumers = await prisma.APP_MAST_Consumers.findMany({
+  where: {
+    CompanyCode: 1,
+    BranchCode: 1,
+    ActiveFlag: 'Y'
+  }
+})
+```
+
+## Schema Ready For Use
+
+The generated schema.prisma file is production-ready and includes:
+✅ All 94 tables from SQL Server database
+✅ Proper type mappings for PostgreSQL
+✅ Composite primary keys preserved
+✅ Nullable fields correctly marked
+✅ Precision and scale for Decimal types
+✅ Length constraints for String types
+✅ Table name mappings (@@map)
+✅ Multi-tenant patterns preserved
+
+Simply copy the file to your Prisma project and run:
+- npx prisma generate
+- npx prisma db push (or migrate dev)

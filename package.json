@@ -1,0 +1,6 @@
+{
+  "name": "tally-clone",
+  "version": "1.0.0",
+  "description": "Multi-tenant Gas Distribution Management System",
+  "private": true
+}

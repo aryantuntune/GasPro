@@ -1,0 +1,2668 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model APP_MAST_AreaANDProductParentWiseDeliveryCharges {
+  CompanyCode     Int
+  BranchCode      Int
+  AreaID          BigInt
+  ProductParentID Int
+  CoolieCharge    Decimal?  @db.Decimal(14, 2)
+  DeliveryCharge  Decimal   @db.Decimal(14, 2)
+  ActiveFlag      String?   @db.Char(1)
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+
+  @@id([CompanyCode, BranchCode, AreaID, ProductParentID])
+  @@map("APP_MAST_AreaANDProductParentWiseDeliveryCharges")
+}
+
+model APP_MAST_Areas {
+  CompanyCode    Int
+  BranchCode     Int
+  AreaID         BigInt
+  AreaName       String?   @db.VarChar(100)
+  CoolieCharge   Decimal?  @db.Decimal(14, 2)
+  DeliveryCharge Decimal?  @db.Decimal(14, 2)
+  ActiveFlag     String?   @db.Char(1)
+  createdid      String?   @db.VarChar(50)
+  createddate    DateTime?
+  updatedid      String?   @db.VarChar(50)
+  updateddate    DateTime?
+
+  @@id([CompanyCode, BranchCode, AreaID])
+  @@map("APP_MAST_Areas")
+}
+
+model APP_MAST_Consumers {
+  CompanyCode               Int
+  BranchCode                Int
+  ConsumerID                Int
+  ConsumerName              String    @db.VarChar(100)
+  ProductParentID           Int
+  StatusCode                String?   @db.VarChar(15)
+  AreaID                    BigInt?
+  AddressLine1              String?   @db.VarChar(100)
+  AddressLine2              String?   @db.VarChar(100)
+  AddressLine3              String?   @db.VarChar(100)
+  PinCode                   Int?
+  MobileNo                  String?   @db.VarChar(25)
+  AgentID                   Int?
+  DiscPer                   Decimal?  @db.Decimal(14, 2)
+  Disc                      Decimal?  @db.Decimal(14, 2)
+  ConsumerGroup             String?   @db.VarChar(15)
+  NatureCode                String?   @db.VarChar(50)
+  TypeCode                  String?   @db.VarChar(50)
+  PackageCode               String?   @db.VarChar(100)
+  RegulatorCode             String?   @db.VarChar(100)
+  CylinderHoldingStatusCode String?   @db.VarChar(15)
+  CylinderHoldingQuantity   Int?
+  RegulatorHoldingQuantity  Int?
+  ProductID                 Int?
+  VATTIN                    String?   @db.VarChar(50)
+  CSTNo                     String?   @db.VarChar(50)
+  LicenceNo                 String?   @db.VarChar(50)
+  ConsType                  String?   @db.Char(5)
+  AccCode                   BigInt?
+  AccName                   String?   @db.VarChar(200)
+  ActiveFlag                String?   @db.Char(1)
+  createdid                 String?   @db.VarChar(50)
+  createddate               DateTime?
+  updatedid                 String?   @db.VarChar(50)
+  updateddate               DateTime?
+  GSTNumber                 String?   @db.VarChar(50)
+  AdditionalCylinderQty     Int?
+  AvgMonthlyConsumption     Decimal?  @db.Decimal(14, 2)
+  CylinderDepositAmount     Decimal?  @db.Decimal(14, 2)
+  DepositAmount             Decimal?  @db.Decimal(14, 2)
+  EKYCDate                  DateTime?
+  EKYCFlag                  String?   @db.VarChar(10)
+  Email                     String?   @db.VarChar(100)
+  OfficePhoneNo             String?   @db.VarChar(25)
+  PackageCodeDescription    String?   @db.VarChar(100)
+  RegulatorCodeDescription  String?   @db.VarChar(100)
+  RegulatorDepositAmount    Decimal?  @db.Decimal(14, 2)
+  ResidencePhoneNo          String?   @db.VarChar(25)
+  Taluka                    String?   @db.VarChar(50)
+
+  @@id([CompanyCode, BranchCode, ConsumerID])
+  @@map("APP_MAST_Consumers")
+}
+
+model APP_MAST_ConsumersANDProductWiseDiscount {
+  CompanyCode       Int
+  BranchCode        Int
+  ConsumerID        Int
+  ProductID         Int
+  ProDiscAmount     Decimal   @db.Decimal(14, 2)
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+  EmptyOpeningStock Int?
+
+  @@id([CompanyCode, BranchCode, ConsumerID, ProductID])
+  @@map("APP_MAST_ConsumersANDProductWiseDiscount")
+}
+
+model APP_MAST_DeliveryMans {
+  CompanyCode          Int
+  BranchCode           Int
+  DeliveryManID        Int
+  DeliveryManName      String?   @db.VarChar(100)
+  DeliveryManShortName String?   @db.VarChar(25)
+  Type                 String?   @db.Char(1)
+  AreaID               BigInt?
+  AddressLine1         String?   @db.VarChar(100)
+  AddressLine2         String?   @db.VarChar(100)
+  AddressLine3         String?   @db.VarChar(100)
+  PinCode              Int?
+  AccCode              BigInt?
+  DeliveryCharge       Decimal?  @db.Decimal(14, 2)
+  DrivingLicenceName   String?   @db.VarChar(50)
+  DrivingLicenceNo     String?   @db.VarChar(50)
+  VehicleID            Int?
+  ActiveFlag           String?   @db.Char(1)
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime?
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+
+  @@id([CompanyCode, BranchCode, DeliveryManID])
+  @@map("APP_MAST_DeliveryMans")
+}
+
+model APP_MAST_ExpencesTransParameters {
+  CompanyCode Int
+  BranchCode  Int
+  ParamNo     Int
+  AccCode     BigInt
+  Narr        String @db.VarChar(500)
+  DisOrder    Int?
+
+  @@id([CompanyCode, BranchCode, ParamNo])
+  @@map("APP_MAST_ExpencesTransParameters")
+}
+
+model APP_MAST_Manufacturers {
+  ManufacturerID   Int       @id
+  ManufacturerName String    @db.VarChar(50)
+  Address1         String?   @db.VarChar(50)
+  Address2         String?   @db.VarChar(50)
+  Address3         String?   @db.VarChar(50)
+  PinCode          String?   @db.VarChar(6)
+  PhoneNo          String?   @db.VarChar(50)
+  FAXNo            String?   @db.VarChar(50)
+  EmailID          String?   @db.VarChar(200)
+  ActiveFlag       String    @db.Char(1)
+  createdid        String?   @db.Char(10)
+  createddate      DateTime?
+  updatedid        String?   @db.Char(10)
+  updateddate      DateTime?
+
+  @@map("APP_MAST_Manufacturers")
+}
+
+model APP_MAST_Mechanics {
+  CompanyCode        Int
+  BranchCode         Int
+  MechanicID         Int
+  MechanicName       String    @db.VarChar(100)
+  MechanicShortName  String?   @db.VarChar(25)
+  Type               String?   @db.Char(1)
+  AreaID             BigInt?
+  AddressLine1       String?   @db.VarChar(100)
+  AddressLine2       String?   @db.VarChar(100)
+  AddressLine3       String?   @db.VarChar(100)
+  PinCode            Int?
+  AccCode            BigInt?
+  MechanicCharge     Decimal?  @db.Decimal(14, 2)
+  DrivingLicenceName String?   @db.VarChar(50)
+  DrivingLicenceNo   String?   @db.VarChar(50)
+  ActiveFlag         String?   @db.Char(1)
+  createdid          String?   @db.VarChar(10)
+  createddate        DateTime?
+  updatedid          String?   @db.VarChar(10)
+  updateddate        DateTime?
+
+  @@id([CompanyCode, BranchCode, MechanicID])
+  @@map("APP_MAST_Mechanics")
+}
+
+model APP_MAST_PaymentModes {
+  CompanyCode     Int
+  BranchCode      Int
+  PaymentModeID   Int
+  PaymentModeType Int
+  PaymentModeName String  @db.VarChar(25)
+  AccCode         BigInt?
+  AccName         String? @db.VarChar(200)
+  DRTrnType       String? @db.Char(2)
+  CRTrnType       String? @db.Char(2)
+
+  @@id([CompanyCode, BranchCode, PaymentModeID])
+  @@map("APP_MAST_PaymentModes")
+}
+
+model APP_MAST_ProductCategories {
+  ProductCategoryID   Int       @id
+  ProductCategoryName String    @db.VarChar(20)
+  ActiveFlag          String    @db.Char(1)
+  createdid           String?   @db.Char(10)
+  createddate         DateTime?
+  updatedid           String?   @db.Char(10)
+  updateddate         DateTime?
+
+  @@map("APP_MAST_ProductCategories")
+}
+
+model APP_MAST_ProductParent {
+  ProductCategoryID Int
+  ProductParentID   Int
+  ProductParentName String @db.VarChar(100)
+
+  @@id([ProductCategoryID, ProductParentID])
+  @@map("APP_MAST_ProductParent")
+}
+
+model APP_MAST_ProductSubCategories {
+  ProductCategoryID      Int
+  SubProductCategoryID   Int
+  SubProductCategoryName String    @db.VarChar(20)
+  ActiveFlag             String    @db.Char(1)
+  createdid              String?   @db.Char(10)
+  createddate            DateTime?
+  updatedid              String?   @db.Char(10)
+  updateddate            DateTime?
+
+  @@id([ProductCategoryID, SubProductCategoryID])
+  @@map("APP_MAST_ProductSubCategories")
+}
+
+model APP_MAST_Products {
+  CompanyCode          Int
+  BranchCode           Int
+  ProductID            Int
+  ProductName          String    @db.VarChar(200)
+  Packing              Decimal   @db.Decimal(18, 3)
+  UnitOfMeasure        String    @db.VarChar(10)
+  ProductCategoryID    Int
+  SubProductCategoryID Int
+  ManufacturerID       Int?
+  ProductParentID      Int
+  PurchaseRate         Decimal?  @db.Decimal(14, 4)
+  SalesRate            Decimal?  @db.Decimal(14, 4)
+  MRP                  Decimal?  @db.Decimal(14, 2)
+  Rebet                Decimal?  @db.Decimal(14, 2)
+  GSTTax               Decimal?  @db.Decimal(5, 2)
+  Tax2                 Decimal?  @db.Decimal(5, 2)
+  PurchaseDisc         Decimal?  @db.Decimal(14, 2)
+  SalesDisc            Decimal?  @db.Decimal(14, 2)
+  OpeningStock         BigInt
+  ClosingStock         BigInt
+  ProductType          String?   @db.Char(1)
+  PurAccCode           BigInt
+  PurAccName           String?   @db.VarChar(200)
+  SalesAccCode         BigInt
+  SalesAccName         String?   @db.VarChar(200)
+  PurTaxAccCode        BigInt?
+  PurTaxAccName        String?   @db.VarChar(200)
+  TaxAccCode           BigInt?
+  TaxAccName           String?   @db.VarChar(200)
+  TallyCode            String?   @db.VarChar(20)
+  SystemFlag           Int?
+  ActiveFlag           String?   @db.Char(1)
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime?
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+  NCSalesRate          Decimal?  @db.Decimal(14, 4)
+  SeprateCompPro       String?   @db.Char(1)
+  HSNSAC               String?   @db.VarChar(20)
+  TaxType              String?   @db.Char(1)
+  CompThirdPro         String?   @db.Char(1)
+
+  @@id([CompanyCode, BranchCode, ProductID])
+  @@map("APP_MAST_Products")
+}
+
+model APP_MAST_TransParameters {
+  CompanyCode     Int
+  BranchCode      Int
+  TransType       String   @db.Char(10)
+  ProductParentID Int
+  ParType         String   @db.Char(2)
+  ParCode         BigInt
+  ParAmt          Decimal  @db.Decimal(14, 2)
+  PurchaseRate    Decimal? @db.Decimal(14, 2)
+  SalesRate       Decimal? @db.Decimal(14, 2)
+  Rebet           Decimal? @db.Decimal(14, 2)
+  GSTTax          Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount    Decimal? @db.Decimal(16, 2)
+  Qty             Int?
+  IsParFixed      String   @db.Char(2)
+  IsParMan        String   @db.Char(2)
+  DisOrd          Int?
+
+  @@id([CompanyCode, BranchCode, TransType, ProductParentID, ParType, ParCode])
+  @@map("APP_MAST_TransParameters")
+}
+
+model APP_MAST_Vehicles {
+  CompanyCode         Int
+  BranchCode          Int
+  VehicleID           Int
+  VehicleName         String?   @db.VarChar(100)
+  VehicleNo           String?   @db.VarChar(50)
+  VehiclePurchaseDate DateTime?
+  VehicleInsNo        String?   @db.VarChar(50)
+  VehicleInsComp      String?   @db.VarChar(50)
+  VehicleInsInstDate  DateTime?
+  VehicleInsInstAmt   Decimal?  @db.Decimal(14, 2)
+  ActiveFlag          String?   @db.Char(1)
+  createdid           String?   @db.VarChar(10)
+  createddate         DateTime?
+  updatedid           String?   @db.VarChar(10)
+  updateddate         DateTime?
+
+  @@id([CompanyCode, BranchCode, VehicleID])
+  @@map("APP_MAST_Vehicles")
+}
+
+model APP_ND_MAST_Agents {
+  CompanyCode Int
+  BranchCode  Int
+  AgentCode   Int
+  AgentName   String    @db.VarChar(50)
+  AgentID     Int
+  Password    Int
+  DateCode    Int
+  ActiveFlag  String    @db.Char(1)
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, AgentID])
+  @@map("APP_ND_MAST_Agents")
+}
+
+model APP_ND_MAST_Customers {
+  CompanyCode       Int
+  BranchCode        Int
+  CustomerID        Int
+  CustomerName      String    @db.VarChar(100)
+  AgentCode         Int
+  AddressLine1      String?   @db.VarChar(100)
+  AddressLine2      String?   @db.VarChar(100)
+  AddressLine3      String?   @db.VarChar(100)
+  PinCode           Int?
+  ResiPhone         String?   @db.VarChar(50)
+  OffPhone          String?   @db.VarChar(50)
+  MobileNo          String?   @db.VarChar(25)
+  FaxNo             String?   @db.VarChar(50)
+  EmailID           String?   @db.VarChar(100)
+  PAN               String?   @db.VarChar(15)
+  AadharNo          String?   @db.VarChar(15)
+  VATTIN            String?   @db.VarChar(50)
+  CSTNo             String?   @db.VarChar(50)
+  DiscPerCyl        Decimal?  @db.Decimal(14, 2)
+  DiscAmount        Decimal?  @db.Decimal(14, 2)
+  ProductID         Int?
+  SalesRate         Decimal?  @db.Decimal(14, 4)
+  OpeningBal        Decimal   @db.Decimal(18, 2)
+  ClosingBal        Decimal   @db.Decimal(18, 2)
+  EmptyOpeningStock Int
+  EmptyClosingStock Int
+  ActiveFlag        String    @db.Char(1)
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, CustomerID])
+  @@map("APP_ND_MAST_Customers")
+}
+
+model APP_ND_MAST_Products {
+  CompanyCode     Int
+  BranchCode      Int
+  ProductID       Int
+  ProductName     String    @db.VarChar(200)
+  PurchaseRate    Decimal?  @db.Decimal(14, 4)
+  SalesRate       Decimal?  @db.Decimal(14, 4)
+  MRP             Decimal?  @db.Decimal(14, 2)
+  GSTTax          Decimal?  @db.Decimal(5, 2)
+  Tax2            Decimal?  @db.Decimal(5, 2)
+  PurchaseDisc    Decimal?  @db.Decimal(14, 2)
+  SalesDisc       Decimal?  @db.Decimal(14, 2)
+  OpeningStock    Int
+  ClosingStock    Int
+  SystemFlag      Int?
+  ActiveFlag      String    @db.Char(1)
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  NCSalesRate     Decimal?  @db.Decimal(14, 4)
+  EmpOpeningStock Int?
+  EmpClosingStock Int?
+
+  @@id([CompanyCode, BranchCode, ProductID])
+  @@map("APP_ND_MAST_Products")
+}
+
+model APP_ND_TRANS_Collection {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  SrNo         BigInt
+  BODDate      DateTime
+  TrnDate      DateTime
+  CustomerID   Int
+  AgentCode    Int
+  CollRctNo    BigInt
+  CollType     String    @db.Char(6)
+  ChequeNo     String?   @db.VarChar(10)
+  ChequeDate   DateTime?
+  ClearingDate DateTime?
+  BankName     String?   @db.VarChar(50)
+  BranchName   String?   @db.VarChar(30)
+  Amount       Decimal   @db.Decimal(14, 2)
+  createdid    String?   @db.VarChar(10)
+  createddate  DateTime?
+  updatedid    String?   @db.VarChar(10)
+  updateddate  DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_ND_TRANS_Collection")
+}
+
+model APP_ND_TRANS_DailyCol {
+  CompanyCode  Int
+  BranchCode   Int
+  SrNo         Int
+  AgentCode    Int
+  CustomerID   Int
+  TYPE         String?   @db.Char(1)
+  BILLNO       String?   @db.Char(5)
+  ProductID    Int?
+  QTY          Int?
+  EMPCYLQTYBAL Int?
+  EMPCYLQTY    Int?
+  RATE         Decimal?  @db.Decimal(14, 2)
+  AMT          Decimal?  @db.Decimal(14, 2)
+  EXCESSAMT    Decimal?  @db.Decimal(14, 2)
+  DISCOUNTAMT  Decimal?  @db.Decimal(14, 2)
+  TOTALAMT     Decimal?  @db.Decimal(14, 2)
+  BILLDATE     DateTime?
+  BILLTIME     String?   @db.Char(8)
+  CUSTPREVBAL  Decimal?  @db.Decimal(14, 2)
+  COLLDATE     DateTime?
+  COLLTIME     String?   @db.Char(8)
+  COLLAMT      Decimal?  @db.Decimal(14, 2)
+  COLLTYPE     String?   @db.Char(6)
+  CHEQUENO     String?   @db.Char(8)
+  BANKNAME     String?   @db.Char(20)
+  CHEQUEDATE   DateTime?
+  TrnNo        BigInt
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_ND_TRANS_DailyCol")
+}
+
+model APP_ND_TRANS_Deliveries {
+  CompanyCode Int
+  BranchCode  Int
+  TrnNo       BigInt
+  SrNo        BigInt
+  BODDate     DateTime
+  TrnDate     DateTime
+  CustomerID  Int
+  ProductID   Int
+  AgentCode   Int
+  RctNo       BigInt
+  Rate        Decimal   @db.Decimal(14, 2)
+  Qty         Int
+  TotalAmount Decimal   @db.Decimal(14, 2)
+  MiscAmount  Decimal   @db.Decimal(14, 2)
+  DiscPerCyl  Decimal   @db.Decimal(14, 2)
+  DiscAmount  Decimal   @db.Decimal(14, 2)
+  NetAmount   Decimal   @db.Decimal(14, 2)
+  EmptyQty    Int
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_ND_TRANS_Deliveries")
+}
+
+model APP_ND_TRANS_ItemReceipts {
+  CompanyCode Int
+  BranchCode  Int
+  TrnNo       BigInt
+  TrnDetNo    Int
+  TrnDate     DateTime
+  ProductID   Int
+  Qty         Int
+  EmptyQty    Int?
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_ND_TRANS_ItemReceipts")
+}
+
+model APP_ND_TRANS_ItemReturns {
+  CompanyCode      Int
+  BranchCode       Int
+  TrnNo            BigInt
+  TrnDetNo         Int
+  TrnDate          DateTime
+  ProductID        Int
+  EmptyOrDefecTive String    @db.Char(2)
+  Qty              Int
+  EmptyQty         Int?
+  createdid        String?   @db.VarChar(10)
+  createddate      DateTime?
+  updatedid        String?   @db.VarChar(10)
+  updateddate      DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_ND_TRANS_ItemReturns")
+}
+
+model APP_TRANS_AccTransReferences {
+  CompanyCode Int
+  BranchCode  Int
+  TrnNo       BigInt
+  TransType   String @db.Char(10)
+  AccTrnNo    BigInt
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_AccTransReferences")
+}
+
+model APP_TRANS_AgentDelivry {
+  CompanyCode          Int
+  BranchCode           Int
+  TrnNo                BigInt
+  DeliveryManID        Int
+  TrnDate              DateTime
+  TransType            Int
+  ConsumerID           Int
+  ProductParentID      Int
+  ProductID            Int
+  NoOfCylinders        Int
+  VehicleID            Int?
+  PurchaseRate         Decimal?  @db.Decimal(14, 2)
+  SalesRate            Decimal   @db.Decimal(14, 2)
+  Rebet                Decimal?  @db.Decimal(14, 2)
+  GSTTax               Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount         Decimal?  @db.Decimal(16, 2)
+  Rate                 Decimal   @db.Decimal(14, 2)
+  DeliveryCharge       Decimal?  @db.Decimal(14, 2)
+  DeliveryChargeAmount Decimal?  @db.Decimal(14, 2)
+  Amount               Decimal   @db.Decimal(16, 2)
+  InstrumentNo         String?   @db.VarChar(50)
+  InstrumentDate       DateTime?
+  IsDelivered          String    @db.Char(2)
+  PaymentModeID        Int
+  AccTrnNo             BigInt?
+  TrnDetNo             Int?
+  DeliveryDate         DateTime?
+  EmptyCylinders       Int?
+  DrAccCode            BigInt
+  DrAccName            String?   @db.VarChar(200)
+  ConnTransType        String?   @db.Char(10)
+  ConnTrnNo            BigInt?
+  CashReceivedAmount   Decimal?  @db.Decimal(16, 2)
+  CashReceivedAccTrnNo BigInt?
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime?
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+  CashReceivedNarr     String?   @db.VarChar(500)
+  ProDiscAmount        Decimal?  @db.Decimal(14, 2)
+  InvBillNo            String?   @db.VarChar(20)
+  InvBillNo2           String?   @db.VarChar(20)
+  InvBillNo3           String?   @db.VarChar(20)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_AgentDelivry")
+}
+
+model APP_TRANS_CTAIN {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  CTAINNo         String?   @db.VarChar(50)
+  CTAINDate       DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  NoOfCylinders   Int
+  DepositAmount   Decimal   @db.Decimal(14, 2)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_CTAIN")
+}
+
+model APP_TRANS_CTAINDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_CTAINDetails")
+}
+
+model APP_TRANS_CTAOUT {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  CTAOUTNo        String?   @db.VarChar(50)
+  CTAOUTDate      DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  NoOfCylinders   Int
+  DepositAmount   Decimal   @db.Decimal(14, 2)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_CTAOUT")
+}
+
+model APP_TRANS_CTAOUTDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_CTAOUTDetails")
+}
+
+model APP_TRANS_Call {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  CallNo          String?   @db.VarChar(50)
+  CallQuotationNo String?   @db.VarChar(50)
+  CallDate        DateTime?
+  CallTypeID      Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  MechanicID      Int
+  MechanicCharge  Decimal?  @db.Decimal(14, 2)
+  AttendantName   String?   @db.VarChar(50)
+  AttendantNo     String?   @db.VarChar(20)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_Call")
+}
+
+model APP_TRANS_CallDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal? @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal? @db.Decimal(14, 2)
+  GSTTax       Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount Decimal? @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_CallDetails")
+}
+
+model APP_TRANS_CashDenomination {
+  CompanyCode Int
+  BranchCode  Int
+  AccTrnNo    BigInt
+  ValueName   String  @db.VarChar(50)
+  Value       Decimal @db.Decimal(16, 2)
+  Count       Decimal @db.Decimal(16, 2)
+  Amount      Decimal @db.Decimal(16, 2)
+  NoteNo      String? @db.VarChar(50)
+
+  @@id([CompanyCode, BranchCode, AccTrnNo, ValueName])
+  @@map("APP_TRANS_CashDenomination")
+}
+
+model APP_TRANS_ClosingPurchaseRates {
+  CompanyCode         Int
+  BranchCode          Int
+  ClosingDate         DateTime
+  ProductID           Int
+  ProductName         String?   @db.VarChar(200)
+  ClosingPurchaseRate Decimal   @db.Decimal(14, 4)
+  createdid           String?   @db.VarChar(10)
+  createddate         DateTime?
+  updatedid           String?   @db.VarChar(10)
+  updateddate         DateTime?
+
+  @@id([CompanyCode, BranchCode, ProductID, ClosingDate])
+  @@map("APP_TRANS_ClosingPurchaseRates")
+}
+
+model APP_TRANS_ClosingPurchaseRates_OldData {
+  CompanyCode         Int
+  BranchCode          Int
+  ClosingDate         DateTime
+  ProductID           Int
+  ProductName         String?   @db.VarChar(200)
+  ClosingPurchaseRate Decimal   @db.Decimal(14, 4)
+  createdid           String?   @db.VarChar(10)
+  createddate         DateTime?
+  updatedid           String?   @db.VarChar(10)
+  updateddate         DateTime?
+
+  @@id([CompanyCode, BranchCode, ProductID, ClosingDate])
+  @@map("APP_TRANS_ClosingPurchaseRates_OldData")
+}
+
+model APP_TRANS_ComplaintRegister {
+  CompanyCode        Int
+  BranchCode         Int
+  TrnNo              BigInt
+  TrnDate            DateTime
+  TransType          String    @db.Char(10)
+  UserID             String    @db.VarChar(10)
+  ComplaintNo        String?   @db.VarChar(50)
+  ComplaintDate      DateTime?
+  ConsumerID         Int
+  ConsumerName       String    @db.VarChar(100)
+  AreaID             BigInt?
+  AddressLine1       String?   @db.VarChar(100)
+  AddressLine2       String?   @db.VarChar(100)
+  AddressLine3       String?   @db.VarChar(100)
+  ContactNo          String?   @db.VarChar(50)
+  ComplaintText      String    @db.VarChar(500)
+  ComplaintLevel     Int
+  RefMechanicID      Int?
+  IsResolved         String?   @db.Char(1)
+  ResolvedTrnNo      BigInt?
+  ResolvedMechanicID Int?
+  ResolvedTransType  String?   @db.Char(10)
+  createdid          String?   @db.VarChar(10)
+  createddate        DateTime?
+  updatedid          String?   @db.VarChar(10)
+  updateddate        DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_ComplaintRegister")
+}
+
+model APP_TRANS_ConsumersInspectionDetails {
+  CompanyCode    Int
+  BranchCode     Int
+  ConsumerID     Int
+  InspectionDate DateTime
+  MechanicID     Int
+  MechanicCharge Decimal?  @db.Decimal(14, 2)
+  AttendantName  String?   @db.VarChar(50)
+  AttendantNo    String?   @db.VarChar(20)
+  createdid      String?   @db.VarChar(10)
+  createddate    DateTime?
+  updatedid      String?   @db.VarChar(10)
+  updateddate    DateTime?
+
+  @@id([CompanyCode, BranchCode, ConsumerID, InspectionDate])
+  @@map("APP_TRANS_ConsumersInspectionDetails")
+}
+
+model APP_TRANS_DPR {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  DPRNo           String?   @db.VarChar(50)
+  DPRDate         DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  RegProductID    Int
+  RegProductName  String    @db.VarChar(200)
+  RegNo           String    @db.VarChar(30)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_DPR")
+}
+
+model APP_TRANS_DPRDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_DPRDetails")
+}
+
+model APP_TRANS_DelivryManPunching {
+  CompanyCode          Int
+  BranchCode           Int
+  TrnNo                BigInt
+  DeliveryManID        Int
+  TrnDate              DateTime
+  TransType            Int
+  VehicleID            Int
+  AreaID               BigInt
+  ProductParentID      Int
+  ProductID            Int
+  NoOfCylinders        Int
+  PurchaseRate         Decimal?  @db.Decimal(14, 2)
+  SalesRate            Decimal   @db.Decimal(14, 2)
+  Rebet                Decimal?  @db.Decimal(14, 2)
+  GSTTax               Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount         Decimal?  @db.Decimal(16, 2)
+  Rate                 Decimal   @db.Decimal(14, 2)
+  DeliveryCharge       Decimal?  @db.Decimal(14, 2)
+  DeliveryChargeAmount Decimal?  @db.Decimal(14, 2)
+  Amount               Decimal   @db.Decimal(16, 2)
+  InstrumentNo         String?   @db.VarChar(50)
+  InstrumentDate       DateTime?
+  IsDelivered          String    @db.Char(2)
+  PaymentModeID        Int
+  AccTrnNo             BigInt?
+  TrnDetNo             Int?
+  DeliveryDate         DateTime?
+  EmptyCylinders       Int?
+  ConnTransType        String?   @db.Char(10)
+  ConnTrnNo            BigInt?
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+  ProDiscAmount        Decimal?  @db.Decimal(14, 2)
+  InvBillNo            String?   @db.VarChar(20)
+  InvBillNo2           String?   @db.VarChar(20)
+  InvBillNo3           String?   @db.VarChar(20)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_DelivryManPunching")
+}
+
+model APP_TRANS_InvBillSerialNos {
+  BillSrType String  @db.VarChar(5)
+  BillSrNo   BigInt
+  Desc       String? @db.VarChar(50)
+
+  @@id([BillSrType, BillSrNo])
+  @@map("APP_TRANS_InvBillSerialNos")
+}
+
+model APP_TRANS_ItemReceipts {
+  CompanyCode    Int
+  BranchCode     Int
+  TrnNo          BigInt
+  TrnDate        DateTime
+  TransType      String    @db.Char(10)
+  InvoiceNo      String?   @db.VarChar(50)
+  InvoiceDate    DateTime?
+  TotalAmount    Decimal   @db.Decimal(16, 2)
+  DiscAmount     Decimal   @db.Decimal(16, 2)
+  NetAmount      Decimal   @db.Decimal(16, 2)
+  PaymentModeID  Int
+  InstrumentNo   String?   @db.VarChar(20)
+  InstrumentDate DateTime?
+  BankName       String?   @db.VarChar(50)
+  BranchName     String?   @db.VarChar(30)
+  AccTrnNo       BigInt
+  createdid      String?   @db.VarChar(10)
+  createddate    DateTime?
+  updatedid      String?   @db.VarChar(10)
+  updateddate    DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_ItemReceipts")
+}
+
+model APP_TRANS_ItemReceiptsDeatils {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDetNo        Int
+  TrnDate         DateTime
+  TransType       String   @db.Char(10)
+  VehicleNo       String?  @db.VarChar(20)
+  InvoiceType     String   @db.Char(10)
+  EMRReasonCode   String?  @db.Char(10)
+  ProductParentID Int
+  ProductID       Int
+  PurchaseRate    Decimal  @db.Decimal(14, 2)
+  SalesRate       Decimal? @db.Decimal(14, 2)
+  Rebet           Decimal? @db.Decimal(14, 2)
+  GSTTax          Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount    Decimal? @db.Decimal(16, 2)
+  InvoiceQty      Int
+  ReceiptQty      Int
+  Amount          Decimal  @db.Decimal(16, 2)
+  IVRSPer         Decimal? @db.Decimal(5, 2)
+  IVRSAmount      Decimal? @db.Decimal(16, 2)
+  LPGLFAmount     Decimal? @db.Decimal(16, 2)
+  OtherAmount     Decimal? @db.Decimal(16, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_ItemReceiptsDeatils")
+}
+
+model APP_TRANS_ItemReturns {
+  CompanyCode Int
+  BranchCode  Int
+  TrnNo       BigInt
+  TrnDate     DateTime
+  TransType   String    @db.Char(10)
+  InvoiceNo   String?   @db.VarChar(50)
+  InvoiceDate DateTime?
+  TotalQty    BigInt?
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_ItemReturns")
+}
+
+model APP_TRANS_ItemReturnsDeatils {
+  CompanyCode      Int
+  BranchCode       Int
+  TrnNo            BigInt
+  TrnDetNo         Int
+  TrnDate          DateTime
+  TransType        String   @db.Char(10)
+  ProductID        Int
+  EmptyOrDefecTive String   @db.Char(2)
+  ReturnQty        Int
+  IsSealed         String   @db.Char(2)
+  ReturnType       String   @db.Char(10)
+  EMRReasonCode    String?  @db.Char(10)
+  Remarks          String?  @db.VarChar(200)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_ItemReturnsDeatils")
+}
+
+model APP_TRANS_NameChange {
+  CompanyCode         Int
+  BranchCode          Int
+  TrnNo               BigInt
+  TrnDate             DateTime
+  TransType           String    @db.Char(10)
+  NameChangeNo        String?   @db.VarChar(50)
+  NameChangeDate      DateTime?
+  ProductParentID     Int
+  ConsumerID          Int
+  ConsumerName        String    @db.VarChar(100)
+  NewConsumerName     String    @db.VarChar(100)
+  NameChangeResonCode Int
+  TotalAmount         Decimal   @db.Decimal(16, 2)
+  DiscAmount          Decimal   @db.Decimal(16, 2)
+  NetAmount           Decimal   @db.Decimal(16, 2)
+  PaymentModeID       Int
+  InstrumentNo        String?   @db.VarChar(20)
+  InstrumentDate      DateTime?
+  AccTrnNo            BigInt?
+  createdid           String?   @db.VarChar(10)
+  createddate         DateTime?
+  updatedid           String?   @db.VarChar(10)
+  updateddate         DateTime?
+  InvBillNo           String?   @db.VarChar(20)
+  InvBillNo2          String?   @db.VarChar(20)
+  InvBillNo3          String?   @db.VarChar(20)
+  MobileNo            String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_NameChange")
+}
+
+model APP_TRANS_NameChangeDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_NameChangeDetails")
+}
+
+model APP_TRANS_PurchaseReturnTrans {
+  CompanyCode       Int
+  BranchCode        Int
+  TrnNo             BigInt
+  TrnDate           DateTime
+  TransType         String    @db.Char(10)
+  BillNo            String?   @db.VarChar(50)
+  BillDate          DateTime?
+  DrAccCode         BigInt
+  DrAccName         String?   @db.VarChar(200)
+  CrAccCode         BigInt
+  CrAccName         String?   @db.VarChar(200)
+  NoOfItems         Int
+  TotalGSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  TotalAmount       Decimal   @db.Decimal(16, 2)
+  RoundBy           Decimal   @db.Decimal(16, 2)
+  NetAmount         Decimal   @db.Decimal(16, 2)
+  AmountPaid        Decimal   @db.Decimal(16, 2)
+  AmountPending     Decimal   @db.Decimal(16, 2)
+  AuthorisedBy      String?   @db.VarChar(10)
+  AuthorisedDate    DateTime?
+  AccTrnNo          BigInt
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_PurchaseReturnTrans")
+}
+
+model APP_TRANS_PurchaseReturnTransDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String    @db.Char(10)
+  ProductID    Int
+  ProductName  String?   @db.VarChar(200)
+  BatchNo      String?   @db.VarChar(50)
+  PackonDate   DateTime?
+  ExpiryDate   DateTime?
+  Barcode      String?   @db.VarChar(25)
+  PurRetQty    Int
+  PurchaseRate Decimal?  @db.Decimal(14, 2)
+  SalesRate    Decimal   @db.Decimal(14, 2)
+  GSTTax       Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  Rate         Decimal   @db.Decimal(14, 2)
+  Amount       Decimal   @db.Decimal(16, 2)
+  BarcodeFlag  String?   @db.Char(1)
+  AvailQty     Int
+  PurTrnNo     BigInt?
+  PurTrnDetNo  Int?
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_PurchaseReturnTransDetails")
+}
+
+model APP_TRANS_PurchaseTrans {
+  CompanyCode       Int
+  BranchCode        Int
+  TrnNo             BigInt
+  TrnDate           DateTime
+  TransType         String    @db.Char(10)
+  BillNo            String?   @db.VarChar(50)
+  BillDate          DateTime?
+  DrAccCode         BigInt
+  DrAccName         String?   @db.VarChar(200)
+  CrAccCode         BigInt
+  CrAccName         String?   @db.VarChar(200)
+  NoOfItems         Int
+  TotalGSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  HamaliAmount      Decimal?  @db.Decimal(16, 2)
+  TransportAmount   Decimal?  @db.Decimal(16, 2)
+  OtherAmount       Decimal?  @db.Decimal(16, 2)
+  TotalAmount       Decimal   @db.Decimal(16, 2)
+  DiscAmount        Decimal   @db.Decimal(16, 2)
+  RoundBy           Decimal   @db.Decimal(16, 2)
+  NetAmount         Decimal   @db.Decimal(16, 2)
+  AmountPaid        Decimal   @db.Decimal(16, 2)
+  AmountPending     Decimal   @db.Decimal(16, 2)
+  AuthorisedBy      String?   @db.VarChar(10)
+  AuthorisedDate    DateTime?
+  AccTrnNo          BigInt
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_PurchaseTrans")
+}
+
+model APP_TRANS_PurchaseTransDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String    @db.Char(10)
+  ProductID    Int
+  ProductName  String?   @db.VarChar(200)
+  BatchNo      String?   @db.VarChar(50)
+  PackonDate   DateTime?
+  ExpiryDate   DateTime?
+  Barcode      String?   @db.VarChar(25)
+  BuyQty       Int
+  FreeQty      Int?
+  PurQty       Int
+  PurchaseRate Decimal?  @db.Decimal(14, 2)
+  SalesRate    Decimal   @db.Decimal(14, 2)
+  Rebet        Decimal?  @db.Decimal(14, 2)
+  GSTTax       Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  Rate         Decimal   @db.Decimal(14, 2)
+  Amount       Decimal   @db.Decimal(16, 2)
+  BarcodeFlag  String?   @db.Char(1)
+  AvailQty     Int
+  MRP          Decimal?  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_PurchaseTransDetails")
+}
+
+model APP_TRANS_SV {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  SVNo            String?   @db.VarChar(50)
+  SVDate          DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  NoOfCylinders   Int
+  DepositAmount   Decimal   @db.Decimal(14, 2)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  DelBy           String?   @db.Char(10)
+  DelTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_SV")
+}
+
+model APP_TRANS_SVDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_SVDetails")
+}
+
+model APP_TRANS_SalesReturnTrans {
+  CompanyCode       Int
+  BranchCode        Int
+  TrnNo             BigInt
+  TrnDate           DateTime
+  TransType         String    @db.Char(10)
+  BillNo            String?   @db.VarChar(50)
+  BillDate          DateTime?
+  DrAccCode         BigInt
+  DrAccName         String?   @db.VarChar(200)
+  CrAccCode         BigInt
+  CrAccName         String?   @db.VarChar(200)
+  PartyName         String?   @db.VarChar(100)
+  AddressLine1      String?   @db.VarChar(100)
+  AddressLine2      String?   @db.VarChar(100)
+  PinCode           Int?
+  NoOfItems         Int
+  TotalGSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  TotalAmount       Decimal   @db.Decimal(16, 2)
+  RoundBy           Decimal   @db.Decimal(16, 2)
+  NetAmount         Decimal   @db.Decimal(16, 2)
+  AmountPaid        Decimal   @db.Decimal(16, 2)
+  AmountPending     Decimal   @db.Decimal(16, 2)
+  AuthorisedBy      String?   @db.VarChar(10)
+  AuthorisedDate    DateTime?
+  AccTrnNo          BigInt
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_SalesReturnTrans")
+}
+
+model APP_TRANS_SalesReturnTransDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String    @db.Char(10)
+  ProductID    Int
+  ProductName  String?   @db.VarChar(200)
+  BatchNo      String?   @db.VarChar(50)
+  PackonDate   DateTime?
+  ExpiryDate   DateTime?
+  Barcode      String?   @db.VarChar(25)
+  SaleRetQty   Int
+  PurchaseRate Decimal?  @db.Decimal(14, 2)
+  SalesRate    Decimal   @db.Decimal(14, 2)
+  GSTTax       Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  Rate         Decimal   @db.Decimal(14, 2)
+  Amount       Decimal   @db.Decimal(16, 2)
+  BarcodeFlag  String?   @db.Char(1)
+  AvailQty     Int
+  SaleTrnNo    BigInt?
+  SaleTrnDetNo Int?
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_SalesReturnTransDetails")
+}
+
+model APP_TRANS_SalesTrans {
+  CompanyCode       Int
+  BranchCode        Int
+  TrnNo             BigInt
+  TrnDate           DateTime
+  TransType         String    @db.Char(10)
+  SalesType         String    @db.Char(2)
+  BillNo            String?   @db.VarChar(50)
+  BillDate          DateTime?
+  DrAccCode         BigInt
+  DrAccName         String?   @db.VarChar(200)
+  CrAccCode         BigInt
+  CrAccName         String?   @db.VarChar(200)
+  PartyName         String?   @db.VarChar(100)
+  AddressLine1      String?   @db.VarChar(100)
+  AddressLine2      String?   @db.VarChar(100)
+  PinCode           Int?
+  NoOfItems         Int
+  TotalGSTTaxAmount Decimal?  @db.Decimal(16, 2)
+  TotalAmount       Decimal   @db.Decimal(16, 2)
+  DiscountPer       Decimal?  @db.Decimal(7, 2)
+  DiscAmount        Decimal   @db.Decimal(16, 2)
+  RoundBy           Decimal   @db.Decimal(16, 2)
+  NetAmount         Decimal   @db.Decimal(16, 2)
+  AmountPaid        Decimal   @db.Decimal(16, 2)
+  AmountPending     Decimal   @db.Decimal(16, 2)
+  AuthorisedBy      String?   @db.VarChar(10)
+  AuthorisedDate    DateTime?
+  AccTrnNo          BigInt
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+  CustCode          BigInt?
+  CustName          String?   @db.VarChar(200)
+  InvBillNo         String?   @db.VarChar(20)
+  InvBillNo2        String?   @db.VarChar(20)
+  InvBillNo3        String?   @db.VarChar(20)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_SalesTrans")
+}
+
+model APP_TRANS_SalesTransDetails {
+  CompanyCode   Int
+  BranchCode    Int
+  TrnNo         BigInt
+  TrnDetNo      Int
+  TrnDate       DateTime
+  TransType     String    @db.Char(10)
+  ProductID     Int
+  ProductName   String?   @db.VarChar(200)
+  BatchNo       String?   @db.VarChar(50)
+  PackonDate    DateTime?
+  ExpiryDate    DateTime?
+  Barcode       String?   @db.VarChar(25)
+  BuyQty        Int
+  FreeQty       Int?
+  PurQty        Int
+  PurchaseRate  Decimal?  @db.Decimal(14, 2)
+  SalesRate     Decimal   @db.Decimal(14, 2)
+  Rebet         Decimal?  @db.Decimal(14, 2)
+  GSTTax        Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount  Decimal?  @db.Decimal(16, 2)
+  Rate          Decimal   @db.Decimal(14, 2)
+  Amount        Decimal   @db.Decimal(16, 2)
+  BarcodeFlag   String?   @db.Char(1)
+  PurTrnNo      BigInt?
+  PurLineNo     Int?
+  SaleAvailQty  Int
+  EmptyQty      Int?
+  HSNSAC        String?   @db.VarChar(20)
+  ProDiscAmount Decimal?  @db.Decimal(16, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_SalesTransDetails")
+}
+
+model APP_TRANS_ShopDelivry {
+  CompanyCode          Int
+  BranchCode           Int
+  TrnNo                BigInt
+  UserID               String    @db.VarChar(10)
+  TrnDate              DateTime
+  TransType            Int
+  ConsumerID           Int
+  ProductParentID      Int
+  ProductID            Int
+  NoOfCylinders        Int
+  DeliveryManID        Int
+  VehicleID            Int
+  PurchaseRate         Decimal?  @db.Decimal(14, 2)
+  SalesRate            Decimal   @db.Decimal(14, 2)
+  Rebet                Decimal?  @db.Decimal(14, 2)
+  GSTTax               Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount         Decimal?  @db.Decimal(16, 2)
+  Rate                 Decimal   @db.Decimal(14, 2)
+  DeliveryCharge       Decimal?  @db.Decimal(14, 2)
+  DeliveryChargeAmount Decimal?  @db.Decimal(14, 2)
+  Amount               Decimal   @db.Decimal(16, 2)
+  InstrumentNo         String?   @db.VarChar(50)
+  InstrumentDate       DateTime?
+  IsDelivered          String    @db.Char(2)
+  PaymentModeID        Int
+  AccTrnNo             BigInt?
+  TrnDetNo             Int?
+  DeliveryDate         DateTime?
+  EmptyCylinders       Int?
+  ConnTransType        String?   @db.Char(10)
+  ConnTrnNo            BigInt?
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime?
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+  InvBillNo            String?   @db.VarChar(20)
+  InvBillNo2           String?   @db.VarChar(20)
+  InvBillNo3           String?   @db.VarChar(20)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_ShopDelivry")
+}
+
+model APP_TRANS_StockBook {
+  CompanyCode Int
+  BranchCode  Int
+  TrnDate     DateTime
+  ProductID   Int
+  opnqty      Int
+  recqty      Int?
+  retqty      Int?
+  sysqty      Int
+  manqty      Int?
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, ProductID, TrnDate])
+  @@map("APP_TRANS_StockBook")
+}
+
+model APP_TRANS_TV {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  TVNo            String?   @db.VarChar(50)
+  TVDate          DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  NoOfCylinders   Int
+  DepositAmount   Decimal   @db.Decimal(14, 2)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  DelBy           String?   @db.Char(10)
+  DelTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_TV")
+}
+
+model APP_TRANS_TVDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_TVDetails")
+}
+
+model APP_TRANS_TVOUT {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TransType       String    @db.Char(10)
+  TVOUTNo         String?   @db.VarChar(50)
+  TVOUTDate       DateTime?
+  ProductParentID Int
+  ConsumerID      Int
+  ConsumerName    String    @db.VarChar(100)
+  AreaID          BigInt
+  AddressLine1    String?   @db.VarChar(100)
+  AddressLine2    String?   @db.VarChar(100)
+  AddressLine3    String?   @db.VarChar(100)
+  PinCode         Int?
+  NoOfCylinders   Int
+  DepositAccCode  BigInt
+  DepositAccName  String?   @db.VarChar(200)
+  DepositAmount   Decimal   @db.Decimal(14, 2)
+  RegProductID    Int
+  RegProductName  String    @db.VarChar(200)
+  TotalAmount     Decimal   @db.Decimal(16, 2)
+  DiscAmount      Decimal   @db.Decimal(16, 2)
+  NetAmount       Decimal   @db.Decimal(16, 2)
+  PaymentModeID   Int
+  InstrumentNo    String?   @db.VarChar(20)
+  InstrumentDate  DateTime?
+  AccTrnNo        BigInt?
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+  ImpressFund     Decimal?  @db.Decimal(14, 2)
+  InvBillNo       String?   @db.VarChar(20)
+  InvBillNo2      String?   @db.VarChar(20)
+  InvBillNo3      String?   @db.VarChar(20)
+  MobileNo        String?   @db.VarChar(25)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_TVOUT")
+}
+
+model APP_TRANS_TVOUTDetails {
+  CompanyCode  Int
+  BranchCode   Int
+  TrnNo        BigInt
+  TrnDetNo     Int
+  TrnDate      DateTime
+  TransType    String   @db.Char(10)
+  ParType      String   @db.Char(2)
+  ParCode      BigInt
+  ParAmt       Decimal  @db.Decimal(14, 2)
+  PurchaseRate Decimal  @db.Decimal(14, 2)
+  SalesRate    Decimal  @db.Decimal(14, 2)
+  Rebet        Decimal  @db.Decimal(14, 2)
+  GSTTax       Decimal  @db.Decimal(5, 2)
+  GSTTaxAmount Decimal  @db.Decimal(16, 2)
+  Qty          Int
+  Amount       Decimal  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_TVOUTDetails")
+}
+
+model APP_TRANS_zDeleted {
+  CompanyCode         Int
+  BranchCode          Int
+  TrnNo               BigInt
+  TrnDate             DateTime
+  TransType           String    @db.Char(10)
+  SVNo                String?   @db.VarChar(50)
+  SVDate              DateTime?
+  ProductParentID     Int?
+  ConsumerID          Int?
+  ConsumerName        String?   @db.VarChar(100)
+  AreaID              BigInt?
+  AddressLine1        String?   @db.VarChar(100)
+  AddressLine2        String?   @db.VarChar(100)
+  AddressLine3        String?   @db.VarChar(100)
+  PinCode             Int?
+  NoOfCylinders       Int?
+  DepositAmount       Decimal?  @db.Decimal(14, 2)
+  TotalAmount         Decimal?  @db.Decimal(16, 2)
+  DiscAmount          Decimal?  @db.Decimal(16, 2)
+  NetAmount           Decimal?  @db.Decimal(16, 2)
+  PaymentModeID       Int?
+  InstrumentNo        String?   @db.VarChar(20)
+  InstrumentDate      DateTime?
+  AccTrnNo            BigInt?
+  DelBy               String?   @db.Char(10)
+  DelTrnNo            BigInt?
+  createdid           String?   @db.VarChar(10)
+  createddate         DateTime?
+  updatedid           String?   @db.VarChar(10)
+  updateddate         DateTime?
+  InvBillNo           String?   @db.VarChar(20)
+  InvBillNo2          String?   @db.VarChar(20)
+  InvBillNo3          String?   @db.VarChar(20)
+  MobileNo            String?   @db.VarChar(25)
+  CTAINNo             String?   @db.VarChar(50)
+  CTAINDate           DateTime?
+  CTAOUTNo            String?   @db.VarChar(50)
+  CTAOUTDate          DateTime?
+  DPRNo               String?   @db.VarChar(50)
+  DPRDate             DateTime?
+  RegProductID        Int?
+  RegProductName      String?   @db.VarChar(200)
+  RegNo               String?   @db.VarChar(30)
+  NameChangeNo        String?   @db.VarChar(50)
+  NameChangeDate      DateTime?
+  NewConsumerName     String?   @db.VarChar(100)
+  NameChangeResonCode Int?
+  TVNo                String?   @db.VarChar(50)
+  TVDate              DateTime?
+  TVOUTNo             String?   @db.VarChar(50)
+  TVOUTDate           DateTime?
+  DepositAccCode      BigInt?
+  DepositAccName      String?   @db.VarChar(200)
+  ImpressFund         Decimal?  @db.Decimal(14, 2)
+  SalesType           String?   @db.Char(2)
+  BillNo              String?   @db.VarChar(50)
+  BillDate            DateTime?
+  DrAccCode           BigInt?
+  DrAccName           String?   @db.VarChar(200)
+  CrAccCode           BigInt?
+  CrAccName           String?   @db.VarChar(200)
+  PartyName           String?   @db.VarChar(100)
+  NoOfItems           Int?
+  TotalGSTTaxAmount   Decimal?  @db.Decimal(16, 2)
+  DiscountPer         Decimal?  @db.Decimal(7, 2)
+  RoundBy             Decimal?  @db.Decimal(16, 2)
+  AmountPaid          Decimal?  @db.Decimal(16, 2)
+  AmountPending       Decimal?  @db.Decimal(16, 2)
+  AuthorisedBy        String?   @db.VarChar(10)
+  AuthorisedDate      DateTime?
+  CustCode            BigInt?
+  CustName            String?   @db.VarChar(200)
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("APP_TRANS_zDeleted")
+}
+
+model APP_TRANS_zDeletedDetails {
+  CompanyCode   Int
+  BranchCode    Int
+  TrnNo         BigInt
+  TrnDetNo      Int
+  TrnDate       DateTime
+  TransType     String    @db.Char(10)
+  ParType       String?   @db.Char(2)
+  ParCode       BigInt?
+  ParAmt        Decimal?  @db.Decimal(14, 2)
+  PurchaseRate  Decimal?  @db.Decimal(14, 2)
+  SalesRate     Decimal?  @db.Decimal(14, 2)
+  Rebet         Decimal?  @db.Decimal(14, 2)
+  GSTTax        Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount  Decimal?  @db.Decimal(16, 2)
+  Qty           Int?
+  Amount        Decimal?  @db.Decimal(14, 2)
+  ProductID     Int?
+  ProductName   String?   @db.VarChar(200)
+  BatchNo       String?   @db.VarChar(50)
+  PackonDate    DateTime?
+  ExpiryDate    DateTime?
+  Barcode       String?   @db.VarChar(25)
+  BuyQty        Int?
+  FreeQty       Int?
+  PurQty        Int?
+  Rate          Decimal?  @db.Decimal(14, 2)
+  BarcodeFlag   String?   @db.Char(1)
+  PurTrnNo      BigInt?
+  PurLineNo     Int?
+  SaleAvailQty  Int?
+  EmptyQty      Int?
+  HSNSAC        String?   @db.VarChar(20)
+  ProDiscAmount Decimal?  @db.Decimal(16, 2)
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("APP_TRANS_zDeletedDetails")
+}
+
+model Account_MAST_AccountGroups {
+  AcGrCode     Int       @id
+  AcGrName     String?   @db.VarChar(100)
+  ParAcGrCode  Int?
+  FinalAccCode String?   @db.Char(1)
+  PassBalance  String?   @db.Char(1)
+  SrNo         Int?
+  GrSrNo       Int?
+  OpeningBal   Decimal?  @db.Decimal(18, 2)
+  ClosingBal   Decimal?  @db.Decimal(18, 2)
+  ActiveFlag   String    @db.Char(1)
+  createdid    String?   @db.VarChar(10)
+  createddate  DateTime?
+  updatedid    String?   @db.VarChar(10)
+  updateddate  DateTime?
+
+  @@map("Account_MAST_AccountGroups")
+}
+
+model Account_MAST_Accounts {
+  CompanyCode Int
+  BranchCode  Int
+  AccCode     BigInt
+  AccName     String?   @db.VarChar(200)
+  AcGrCode    Int
+  OpeningBal  Decimal?  @db.Decimal(18, 2)
+  ClosingBal  Decimal?  @db.Decimal(18, 2)
+  SystemFlag  Int
+  ActiveFlag  String    @db.Char(1)
+  TallyCode   String?   @db.VarChar(20)
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+  BBRef       String?   @db.Char(1)
+  GSTTax      Decimal?  @db.Decimal(5, 2)
+  HSNSAC      String?   @db.VarChar(20)
+  TaxType     String?   @db.Char(1)
+
+  @@id([CompanyCode, BranchCode, AccCode])
+  @@map("Account_MAST_Accounts")
+}
+
+model Account_MAST_AccountsDetails {
+  CompanyCode        Int
+  BranchCode         Int
+  AccCode            BigInt
+  Name               String?   @db.VarChar(200)
+  LastName           String?   @db.VarChar(50)
+  FirstName          String?   @db.VarChar(50)
+  MiddleName         String?   @db.VarChar(50)
+  ContactPerson      String?   @db.VarChar(100)
+  Address1           String?   @db.VarChar(100)
+  Address2           String?   @db.VarChar(100)
+  City               String?   @db.VarChar(50)
+  Pin                String?   @db.Char(6)
+  Dist               String?   @db.VarChar(50)
+  State              String?   @db.VarChar(50)
+  Country            String?   @db.VarChar(50)
+  DateOfBirth        DateTime?
+  ResiPhone          String?   @db.VarChar(50)
+  OffPhone           String?   @db.VarChar(50)
+  Mobile1            String?   @db.VarChar(50)
+  Mobile2            String?   @db.VarChar(50)
+  Fax                String?   @db.VarChar(50)
+  EmailAddress       String?   @db.VarChar(100)
+  PAN                String?   @db.VarChar(50)
+  AadharNo           String?   @db.VarChar(50)
+  GSTNumber          String?   @db.VarChar(50)
+  DiscoutPer         Decimal?  @db.Decimal(5, 2)
+  CreditdDays        Int?
+  CreditAmountLimit  Decimal?  @db.Decimal(18, 2)
+  LicenseNo          String?   @db.VarChar(100)
+  TransType          String?   @db.VarChar(15)
+  CreditLockDays     String?   @db.Char(1)
+  StatementGenerate  String?   @db.Char(10)
+  StatementDays      String?   @db.Char(1)
+  UnderCutParty      String?   @db.Char(10)
+  UnderCutPercentage Decimal?  @db.Decimal(5, 2)
+  DiscoutAmt         Decimal?  @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode, AccCode])
+  @@map("Account_MAST_AccountsDetails")
+}
+
+model Account_MAST_Branches {
+  CompanyCode      Int
+  BranchCode       Int
+  BranchName       String    @db.VarChar(500)
+  BranchShortName  String?   @db.VarChar(200)
+  BranchType       String?   @db.VarChar(10)
+  BranchAddress1   String?   @db.VarChar(200)
+  BranchAddress2   String?   @db.VarChar(200)
+  BranchTal        String?   @db.VarChar(200)
+  BranchDist       String?   @db.VarChar(200)
+  BranchPinCode    String?   @db.VarChar(6)
+  BranchState      String?   @db.VarChar(200)
+  BranchCountry    String?   @db.VarChar(200)
+  BranchPhone      String?   @db.VarChar(200)
+  BranchFAXNumbers String?   @db.VarChar(200)
+  BranchEmail      String?   @db.VarChar(200)
+  BranchRegNo      String?   @db.VarChar(200)
+  BranchOnlineFlag String?   @db.Char(1)
+  BranchActiveFlag String    @db.Char(1)
+  createdid        String?   @db.VarChar(10)
+  createddate      DateTime?
+  updatedid        String?   @db.VarChar(10)
+  updateddate      DateTime?
+
+  @@id([CompanyCode, BranchCode])
+  @@map("Account_MAST_Branches")
+}
+
+model Account_MAST_Companies {
+  CompanyCode       Int       @id
+  CompanyName       String    @db.VarChar(500)
+  CompanyShortName  String?   @db.VarChar(200)
+  CompanyType       String?   @db.VarChar(10)
+  CompanyAddress1   String?   @db.VarChar(200)
+  CompanyAddress2   String?   @db.VarChar(200)
+  CompanyTal        String?   @db.VarChar(200)
+  CompanyDist       String?   @db.VarChar(200)
+  CompanyPhone      String?   @db.VarChar(200)
+  CompanyEmail      String?   @db.VarChar(200)
+  CompanyRegNo      String?   @db.VarChar(200)
+  CompanyPinCode    String?   @db.VarChar(6)
+  CompanyState      String?   @db.VarChar(200)
+  CompanyCountry    String?   @db.VarChar(200)
+  CompanyFAXNumbers String?   @db.VarChar(200)
+  CompanyVATTIN     String?   @db.VarChar(50)
+  CompanyCSTNo      String?   @db.VarChar(50)
+  CompanyPAN        String?   @db.VarChar(50)
+  CompanyGSTNo      String?   @db.VarChar(50)
+  CompanyOnlineFlag String?   @db.Char(1)
+  CompanyActiveFlag String    @db.Char(1)
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@map("Account_MAST_Companies")
+}
+
+model Account_MAST_TransactionTypes {
+  TrnType        String  @id @db.Char(2)
+  TrnTypename    String  @db.VarChar(150)
+  OrderNo        Int?
+  IsInvenTrans   String? @db.Char(2)
+  IsMultiDrTrans String? @db.Char(2)
+  IsMultiCrTrans String? @db.Char(2)
+  VoucherType    String? @db.VarChar(20)
+
+  @@map("Account_MAST_TransactionTypes")
+}
+
+model Account_TRANS_AccTrans {
+  CompanyCode     Int
+  BranchCode      Int
+  TrnNo           BigInt
+  TrnDate         DateTime
+  TrnType         String    @db.Char(2)
+  TrnAmount       Decimal   @db.Decimal(16, 2)
+  Narr            String?   @db.VarChar(500)
+  BillNo          String?   @db.VarChar(50)
+  BillDate        DateTime?
+  ReceiptNo       String?   @db.VarChar(50)
+  ChequeNo        String?   @db.VarChar(50)
+  ChequeDate      DateTime?
+  ClearingDate    DateTime?
+  BankName        String?   @db.VarChar(50)
+  BranchName      String?   @db.VarChar(30)
+  IsInventryTrans String?   @db.Char(1)
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+  updatedid       String?   @db.VarChar(10)
+  updateddate     DateTime?
+
+  @@id([CompanyCode, BranchCode, TrnNo])
+  @@map("Account_TRANS_AccTrans")
+}
+
+model Account_TRANS_AccTransDetails {
+  CompanyCode Int
+  BranchCode  Int
+  TrnNo       BigInt
+  TrnDetNo    Int
+  TrnDate     DateTime
+  TrnType     String   @db.Char(2)
+  AccCode     BigInt
+  AccName     String?  @db.VarChar(200)
+  Amount      Decimal  @db.Decimal(16, 2)
+  DrCr        String   @db.Char(2)
+  AmtDrCr     Int
+
+  @@id([CompanyCode, BranchCode, TrnNo, TrnDetNo])
+  @@map("Account_TRANS_AccTransDetails")
+}
+
+model LastYearStockBook {
+  id                Int       @id @default(autoincrement())
+  RecNo             BigInt?
+  CompanyCode       Int?
+  BranchCode        Int?
+  TrnDate           DateTime?
+  ProductID         Int?
+  ProductName       String?   @db.VarChar(100)
+  ProductCategoryID Int?
+  opnqty            Int?
+  recqty            Int?
+  retqty            Int?
+  sysqty            Int?
+  ClosingStock      BigInt?
+
+  @@map("LastYearStockBook")
+}
+
+model RPT_List {
+  id                   Int       @id @default(autoincrement())
+  CompanyCode          Int?
+  BranchCode           Int?
+  TrnNo                BigInt?
+  UserID               String?   @db.VarChar(10)
+  TrnDate              DateTime?
+  TransType            Int?
+  ConsumerID           Int?
+  ProductParentID      Int?
+  ProductID            Int?
+  NoOfCylinders        Int?
+  DeliveryManID        Int?
+  VehicleID            Int?
+  PurchaseRate         Decimal?  @db.Decimal(14, 2)
+  SalesRate            Decimal?  @db.Decimal(14, 2)
+  Rebet                Decimal?  @db.Decimal(14, 2)
+  GSTTax               Decimal?  @db.Decimal(5, 2)
+  GSTTaxAmount         Decimal?  @db.Decimal(16, 2)
+  Rate                 Decimal?  @db.Decimal(14, 2)
+  DeliveryCharge       Decimal?  @db.Decimal(14, 2)
+  DeliveryChargeAmount Decimal?  @db.Decimal(14, 2)
+  Amount               Decimal?  @db.Decimal(16, 2)
+  InstrumentNo         String?   @db.VarChar(50)
+  InstrumentDate       DateTime?
+  IsDelivered          String?   @db.Char(2)
+  PaymentModeID        Int?
+  AccTrnNo             BigInt?
+  TrnDetNo             Int?
+  DeliveryDate         DateTime?
+  EmptyCylinders       Int?
+  ConnTransType        String?   @db.Char(10)
+  ConnTrnNo            BigInt?
+  createdid            String?   @db.VarChar(10)
+  createddate          DateTime?
+  updatedid            String?   @db.VarChar(10)
+  updateddate          DateTime?
+  PaymentModeType      Int?
+  PaymentModeName      String?   @db.VarChar(25)
+  DeliveryManName      String?   @db.VarChar(100)
+  ProductName          String?   @db.VarChar(200)
+  VehicleName          String?   @db.VarChar(100)
+  VehicleNo            String?   @db.VarChar(50)
+  TransTypename        String?   @db.VarChar(150)
+  DrAmount             Decimal?  @db.Decimal(16, 2)
+  CrAmount             Decimal?  @db.Decimal(16, 2)
+  TrnType              String?   @db.Char(2)
+  BalAmount            Decimal?  @db.Decimal(16, 2)
+  CrDr                 String?   @db.Char(2)
+  Narr                 String?   @db.VarChar(254)
+  BillNo               String?   @db.VarChar(50)
+  BillDate             DateTime?
+  CrAccName            String?   @db.VarChar(200)
+  DrAccName            String?   @db.VarChar(200)
+  NetAmount            Decimal?  @db.Decimal(16, 2)
+  ClosingStock         BigInt?
+  AccCode              Int?
+  AccName              String?   @db.VarChar(200)
+  DrAmt                Decimal?  @db.Decimal(16, 2)
+  CrAmt                Decimal?  @db.Decimal(16, 2)
+  AcGrName             String?   @db.VarChar(100)
+  DrAmt1               Decimal?  @db.Decimal(18, 2)
+  DrAmt2               Decimal?  @db.Decimal(18, 2)
+  CrAmt1               Decimal?  @db.Decimal(18, 2)
+  CrAmt2               Decimal?  @db.Decimal(18, 2)
+  PerticularDr         String?   @db.VarChar(100)
+  PerticularCr         String?   @db.VarChar(100)
+  AgentName            String?   @db.VarChar(50)
+  Qty                  Int?
+  EmptyQty             Int?
+  BalQty               Int?
+  CustomerID           Int?
+  CustomerName         String?   @db.VarChar(100)
+  DiscPerCyl           Decimal?  @db.Decimal(14, 2)
+  Balance              Decimal?  @db.Decimal(14, 2)
+  EmpCylBalance        Int?
+
+  @@map("RPT_List")
+}
+
+model SCTK_MAST_HOLIDAYS {
+  CompanyCode Int
+  BranchCode  Int
+  trndate     DateTime
+  dayname     String?   @db.VarChar(30)
+  dayename    String?   @db.VarChar(30)
+  daydesc     String?   @db.VarChar(150)
+  createdid   String?   @db.VarChar(10)
+  createddate DateTime?
+  updatedid   String?   @db.VarChar(10)
+  updateddate DateTime?
+
+  @@id([CompanyCode, BranchCode, trndate])
+  @@map("SCTK_MAST_HOLIDAYS")
+}
+
+model SCTK_MAST_Help {
+  helpcode     Int     @id
+  title        String  @db.VarChar(50)
+  filename     String  @db.VarChar(100)
+  fld1         String? @db.VarChar(50)
+  fld2         String? @db.VarChar(50)
+  fld3         String? @db.VarChar(50)
+  fld4         String? @db.VarChar(50)
+  fld5         String? @db.VarChar(50)
+  fld6         String? @db.VarChar(50)
+  fld7         String? @db.VarChar(50)
+  fld8         String? @db.VarChar(50)
+  fld9         String? @db.VarChar(50)
+  fld10        String? @db.VarChar(50)
+  fldret       String? @db.VarChar(50)
+  bcond        String? @db.VarChar(60)
+  top_pos      Int?
+  left_pos     Int?
+  height       Int?
+  width        Int?
+  deforder     Int?
+  whocreated   String? @db.Char(10)
+  nm1          String? @db.VarChar(100)
+  nm2          String? @db.VarChar(100)
+  nm3          String? @db.VarChar(100)
+  nm4          String? @db.VarChar(100)
+  nm5          String? @db.VarChar(100)
+  nm6          String? @db.VarChar(100)
+  nm7          String? @db.VarChar(100)
+  nm8          String? @db.VarChar(100)
+  nm9          String? @db.VarChar(100)
+  nm10         String? @db.Char(25)
+  capson       Boolean
+  fldret2      String? @db.VarChar(50)
+  sizeperfld1  String  @db.Char(2)
+  sizeperfld2  String  @db.Char(2)
+  sizeperfld3  String  @db.Char(2)
+  sizeperfld4  String  @db.Char(2)
+  sizeperfld5  String  @db.Char(2)
+  sizeperfld6  String  @db.Char(2)
+  sizeperfld7  String  @db.Char(2)
+  sizeperfld8  String  @db.Char(2)
+  sizeperfld9  String  @db.Char(2)
+  sizeperfld10 String  @db.Char(2)
+  fldret3      String? @db.VarChar(50)
+  fldret2eng   String? @db.VarChar(50)
+  fldret3eng   String? @db.VarChar(50)
+
+  @@map("SCTK_MAST_Help")
+}
+
+model SCTK_MAST_LookupMaster {
+  LookupTypeCode String  @db.VarChar(30)
+  LookupCode     String  @id @db.VarChar(15)
+  LookupValue    String? @db.VarChar(100)
+  SystemFlag     Int?
+
+  @@map("SCTK_MAST_LookupMaster")
+}
+
+model SCTK_MAST_Menu {
+  client_id       BigInt
+  application_id  BigInt
+  menu_id         BigInt
+  parent          BigInt?
+  level_no        BigInt?
+  d_ord           BigInt?
+  prog_name       String?   @db.Char(150)
+  prog_type       String?   @db.Char(1)
+  popup_prm       String?   @db.Char(150)
+  separator       Boolean?
+  updttm          DateTime?
+  shortcut1       String?   @db.Char(1)
+  shortcutchar    String?   @db.Char(1)
+  functionKey     String?   @db.VarChar(5)
+  functionKeyText String?   @db.VarChar(150)
+  ActiveFlag      String?   @db.Char(1)
+
+  @@id([client_id, application_id, menu_id])
+  @@map("SCTK_MAST_Menu")
+}
+
+model SCTK_MAST_Menu_User {
+  client_id      BigInt
+  application_id BigInt
+  menu_id        BigInt
+  user_group_id  String @db.VarChar(10)
+
+  @@id([client_id, application_id, menu_id, user_group_id])
+  @@map("SCTK_MAST_Menu_User")
+}
+
+model SCTK_MAST_ParameterTypes {
+  ParamTypeCode       String    @id @db.VarChar(10)
+  ParamTypeDesc       String?   @db.VarChar(100)
+  MaxLength           Int
+  FieldType           String    @db.Char(1)
+  ParamDefinitionType Int
+  createdid           String?   @db.Char(10)
+  createddatetime     DateTime?
+  updatedid           String?   @db.Char(10)
+  updateddatetime     DateTime?
+
+  @@map("SCTK_MAST_ParameterTypes")
+}
+
+model SCTK_MAST_Parameters {
+  ParamTypeCode   String    @db.VarChar(10)
+  ParamCode       String    @db.VarChar(12)
+  ParamDesc       String?   @db.VarChar(300)
+  Remarks         String?   @db.VarChar(255)
+  ActiveFlag      String    @db.Char(1)
+  ExportedFlag    Int
+  createdid       String?   @db.Char(10)
+  createddatetime DateTime?
+  updatedid       String?   @db.Char(10)
+  updateddatetime DateTime?
+
+  @@id([ParamTypeCode, ParamCode])
+  @@map("SCTK_MAST_Parameters")
+}
+
+model SCTK_MAST_System {
+  BranchID   Int
+  TerminalNo Int
+  SystemID   String? @db.VarChar(6)
+  SerialKey  String? @db.VarChar(30)
+
+  @@id([BranchID, TerminalNo])
+  @@map("SCTK_MAST_System")
+}
+
+model SCTK_MAST_UserGroups {
+  GroupID         String    @id @db.VarChar(10)
+  GroupName       String    @db.VarChar(30)
+  UserMode        Int
+  ActiveFlag      String?   @db.Char(1)
+  createdid       String?   @db.Char(10)
+  createddatetime DateTime?
+  updatedid       String?   @db.Char(10)
+  updateddatetime DateTime?
+
+  // Relations
+  users SCTK_MAST_Users[]
+
+  @@map("SCTK_MAST_UserGroups")
+}
+
+model SCTK_MAST_Users {
+  CompanyCode          Int
+  BranchCode           Int
+  UserID               String    @db.VarChar(10)
+  GroupID              String    @db.VarChar(10)
+  UserName             String    @db.VarChar(50)
+  ShortName            String?   @db.VarChar(10)
+  Password             String    @db.VarChar(255)
+  Email                String?   @db.VarChar(100)
+  MobileNumber         String?   @db.VarChar(15)
+  IsActive             String?   @db.Char(1)
+  PasswordExpiryDate   DateTime?
+  ParamTypeAccessLevel String?   @db.VarChar(10)
+  ParamAccessLevel     String    @db.VarChar(12)
+  LoginFlag            String?   @db.Char(1)
+  ActiveFlag           String?   @db.Char(1)
+  KeyboardType         Int?
+  createdid            String?   @db.Char(10)
+  createddatetime      DateTime?
+  updatedid            String?   @db.Char(10)
+  updateddatetime      DateTime?
+
+  // Relations
+  staffProfile APP_MAST_Staff[]
+  userGroup    SCTK_MAST_UserGroups @relation(fields: [GroupID], references: [GroupID])
+
+  @@id([CompanyCode, BranchCode, UserID])
+  @@index([GroupID], name: "IDX_Users_GroupID")
+  @@index([Email], name: "IDX_Users_Email")
+  @@map("SCTK_MAST_Users")
+}
+
+model SCTK_PROS_Days {
+  CompanyCode   Int
+  BranchCode    Int
+  sysdate       DateTime
+  openby        String   @db.VarChar(10)
+  closeby       String   @db.VarChar(10)
+  setno         Int
+  vno           Int
+  cash          Decimal  @db.Decimal(14, 2)
+  openbyShift1  String?  @db.VarChar(10)
+  closebyShift1 String?  @db.VarChar(10)
+  openbyShift2  String?  @db.VarChar(10)
+  closebyShift2 String?  @db.VarChar(10)
+  openbyShift3  String?  @db.VarChar(10)
+  closebyShift3 String?  @db.VarChar(10)
+
+  @@id([CompanyCode, BranchCode, sysdate])
+  @@map("SCTK_PROS_Days")
+}
+
+model SCTK_SOFT_DATA {
+  SOFTCLIENTID      BigInt  @id
+  SOFTAPPLICATIONID BigInt?
+  SOFTCLIENTNAME    String? @db.VarChar(150)
+  SOFTCLIENTPASS    String? @db.VarChar(150)
+  SOFTSMSPROVIDERID BigInt?
+
+  @@map("SCTK_SOFT_DATA")
+}
+
+model rptCylinderPunching {
+  id                   Int      @id @default(autoincrement())
+  RecNo                BigInt?
+  RecDetNo             BigInt?
+  VehicleNo            String?  @db.VarChar(256)
+  DeliveryManShortName String?  @db.VarChar(25)
+  Refill               Int?
+  NC                   Int?
+  DBC                  Int?
+  RC                   Int?
+  TVOUT                Int?
+  NoOfCylinders        Int?
+  Rate                 Decimal? @db.Decimal(14, 2)
+  CashAmount           Decimal? @db.Decimal(16, 2)
+  BankAmount           Decimal? @db.Decimal(16, 2)
+  CreditAmount         Decimal? @db.Decimal(16, 2)
+
+  @@map("rptCylinderPunching")
+}
+
+model rptStockBook {
+  id                Int       @id @default(autoincrement())
+  RecNo             BigInt?
+  CompanyCode       Int?
+  BranchCode        Int?
+  TrnDate           DateTime?
+  ProductID         Int?
+  opnqty            Int?
+  recqty            Int?
+  retqty            Int?
+  sysqty            Int?
+  manqty            Int?
+  ProductName       String?   @db.VarChar(100)
+  ProductCategoryID Int?
+
+  @@map("rptStockBook")
+}
+
+model tmpAccTransDetails {
+  id          Int      @id @default(autoincrement())
+  CompanyCode Int?
+  BranchCode  Int?
+  AccCode     BigInt?
+  AccName     String?  @db.VarChar(200)
+  Amount      Decimal? @db.Decimal(16, 2)
+  DrCr        String?  @db.Char(2)
+  AmtDrCr     Int?
+
+  @@map("tmpAccTransDetails")
+}
+
+model tmpAreas {
+  id       Int     @id @default(autoincrement())
+  AreaId   Int?
+  AreaName String? @db.VarChar(50)
+
+  @@map("tmpAreas")
+}
+
+model tmpCustomers {
+  id                       Int     @id @default(autoincrement())
+  RN                       Float?
+  ConsumerNo               Float?
+  ConsumerName             String? @db.VarChar(255)
+  AddressLine1             String? @db.VarChar(255)
+  AddressLine2             String? @db.VarChar(255)
+  AddressLine3             String? @db.VarChar(255)
+  PIN                      Float?
+  ResidencephoneNo         Float?
+  OfficePhoneNo            Float?
+  MobileNo                 Float?
+  Email                    String? @db.VarChar(255)
+  Taluka                   String? @db.VarChar(255)
+  Area                     String? @db.VarChar(255)
+  float                    Float?
+  CylinderQuantity         String? @db.VarChar(255)
+  CylinderDepositAmount    Float?
+  RegulatorCode            Float?
+  RegulatorCodeDescription Float?
+  RegulatorQuantity        String? @db.VarChar(255)
+  RegulatorDepositAmount   Float?
+  TypeOfConnection         Float?
+  NatureOfConnection       String? @db.VarChar(255)
+  AdditionalCylinderQty    String? @db.VarChar(255)
+  DepositAmount            String? @db.VarChar(255)
+  AvgMonthlyConsumption    Float?
+  TypeCode                 String? @db.VarChar(255)
+  F27                      Float?
+
+  @@map("tmpCustomers")
+}
+
+model tmpSalePurTaxDelChargesDetailsTrans {
+  CompanyCode          Int
+  BranchCode           Int
+  ParCode              BigInt?
+  ParAmt               Decimal? @db.Decimal(14, 2)
+  PurchaseRate         Decimal? @db.Decimal(14, 2)
+  SalesRate            Decimal? @db.Decimal(14, 2)
+  Rebet                Decimal? @db.Decimal(14, 2)
+  GSTTax               Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount         Decimal? @db.Decimal(16, 2)
+  Qty                  Int?
+  DeliveryCharge       Decimal? @db.Decimal(14, 2)
+  DeliveryChargeAmount Decimal? @db.Decimal(14, 2)
+  Amount               Decimal? @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode])
+  @@map("tmpSalePurTaxDelChargesDetailsTrans")
+}
+
+model tmpSalePurTaxDetailsTrans {
+  CompanyCode  Int
+  BranchCode   Int
+  ParCode      BigInt?
+  ParAmt       Decimal? @db.Decimal(14, 2)
+  PurchaseRate Decimal? @db.Decimal(14, 2)
+  SalesRate    Decimal? @db.Decimal(14, 2)
+  Rebet        Decimal? @db.Decimal(14, 2)
+  GSTTax       Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount Decimal? @db.Decimal(16, 2)
+  Qty          Int?
+  Amount       Decimal? @db.Decimal(14, 2)
+
+  @@id([CompanyCode, BranchCode])
+  @@map("tmpSalePurTaxDetailsTrans")
+}
+
+model tmpSalePurTaxIVRSChargesDetailsTrans {
+  CompanyCode  Int
+  BranchCode   Int
+  ParCode      BigInt?
+  ParAmt       Decimal? @db.Decimal(14, 2)
+  PurchaseRate Decimal? @db.Decimal(14, 2)
+  SalesRate    Decimal? @db.Decimal(14, 2)
+  Rebet        Decimal? @db.Decimal(14, 2)
+  GSTTax       Decimal? @db.Decimal(5, 2)
+  GSTTaxAmount Decimal? @db.Decimal(16, 2)
+  Qty          Int?
+  Amount       Decimal? @db.Decimal(14, 2)
+  IVRSPer      Decimal? @db.Decimal(5, 2)
+  IVRSAmount   Decimal? @db.Decimal(16, 2)
+  LPGLFAmount  Decimal? @db.Decimal(16, 2)
+  OtherAmount  Decimal? @db.Decimal(16, 2)
+
+  @@id([CompanyCode, BranchCode])
+  @@map("tmpSalePurTaxIVRSChargesDetailsTrans")
+}
+
+model APP_MAST_SVParameters {
+  CompanyCode       Int
+  BranchCode        Int
+  ParameterID       BigInt    @default(autoincrement())
+  ParameterType     String    @db.VarChar(50)
+  ParameterCode     String    @db.VarChar(50)
+  ParameterName     String    @db.VarChar(200)
+  ParentParameterID BigInt?
+  ProductID         Int?
+  BasePrice         Decimal?  @db.Decimal(14, 2)
+  Quantity          Int?
+  IsActive          Boolean   @default(true)
+  DisplayOrder      Int?
+  ConfigJSON        String?
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, ParameterID])
+  @@map("APP_MAST_SVParameters")
+}
+
+model APP_TRANS_SubscriptionVouchers {
+  CompanyCode                 Int
+  BranchCode                  Int
+  SVID                        BigInt    @default(autoincrement())
+  SVNumber                    String?   @db.VarChar(50)
+  SVDate                      DateTime
+  ConsumerID                  Int?
+  ConsumerNumber              String?   @db.VarChar(50)
+  ConsumerName                String    @db.VarChar(100)
+  MobileNumber1               String?   @db.VarChar(25)
+  MobileNumber2               String?   @db.VarChar(25)
+  AddressLine1                String?   @db.VarChar(100)
+  AddressLine2                String?   @db.VarChar(100)
+  AddressLine3                String?   @db.VarChar(100)
+  Taluka                      String?   @db.VarChar(50)
+  PinCode                     String?   @db.VarChar(10)
+  State                       String?   @db.VarChar(50)
+  AadharCardNumber            String?   @db.VarChar(20)
+  PanCardNumber               String?   @db.VarChar(20)
+  CylinderTypeParameterID     BigInt
+  ConnectionOptionParameterID BigInt
+  SubTotal                    Decimal   @db.Decimal(14, 2)
+  TaxAmount                   Decimal   @db.Decimal(14, 2)
+  TotalAmount                 Decimal   @db.Decimal(14, 2)
+  PaymentStatus               String    @db.VarChar(20)
+  PaymentMethod               String?   @db.VarChar(20)
+  TransactionID               String?   @db.VarChar(100)
+  BankAccountID               BigInt?
+  StaffID                     Int?
+  Status                      String    @default("DRAFT") @db.VarChar(20)
+  createdid                   String?   @db.VarChar(10)
+  createddate                 DateTime?
+  updatedid                   String?   @db.VarChar(10)
+  updateddate                 DateTime?
+
+  @@id([CompanyCode, BranchCode, SVID])
+  @@map("APP_TRANS_SubscriptionVouchers")
+}
+
+model APP_TRANS_SVBillItems {
+  CompanyCode     Int
+  BranchCode      Int
+  SVID            BigInt
+  LineItemID      Int
+  ItemDescription String    @db.VarChar(200)
+  ItemType        String    @db.VarChar(50)
+  ProductID       Int?
+  Quantity        Int       @default(1)
+  Rate            Decimal   @db.Decimal(14, 2)
+  Amount          Decimal   @db.Decimal(14, 2)
+  TaxRate         Decimal?  @db.Decimal(5, 2)
+  TaxAmount       Decimal?  @db.Decimal(14, 2)
+  TotalAmount     Decimal   @db.Decimal(14, 2)
+  createdid       String?   @db.VarChar(10)
+  createddate     DateTime?
+
+  @@id([CompanyCode, BranchCode, SVID, LineItemID])
+  @@map("APP_TRANS_SVBillItems")
+}
+
+model APP_MAST_Staff {
+  CompanyCode      Int
+  BranchCode       Int
+  StaffID          Int       @default(autoincrement())
+  UserID           String?   @db.VarChar(10) // Link to SCTK_MAST_Users
+  StaffName        String    @db.VarChar(100)
+  StaffCode        String?   @db.VarChar(50)
+  MobileNumber     String?   @db.VarChar(25)
+  Email            String?   @db.VarChar(100)
+  Designation      String?   @db.VarChar(50)
+  Department       String?   @db.VarChar(50)
+  JoiningDate      DateTime?
+  Salary           Decimal?  @db.Decimal(14, 2)
+  AddressLine1     String?   @db.VarChar(100)
+  AddressLine2     String?   @db.VarChar(100)
+  City             String?   @db.VarChar(50)
+  State            String?   @db.VarChar(50)
+  PinCode          String?   @db.VarChar(10)
+  ContactPerson    String?   @db.VarChar(100)
+  Phone            String?   @db.VarChar(25)
+  EmergencyContact String?   @db.VarChar(100)
+  Notes            String?   @db.Text
+  AccCode          BigInt?
+  AccName          String?   @db.VarChar(200)
+  IsActive         Boolean   @default(true)
+  createdid        String?   @db.VarChar(10)
+  createddate      DateTime?
+  updatedid        String?   @db.VarChar(10)
+  updateddate      DateTime?
+
+  // Relations
+  user       SCTK_MAST_Users? @relation(fields: [CompanyCode, BranchCode, UserID], references: [CompanyCode, BranchCode, UserID])
+  actionLogs APP_MAST_StaffActionLog[]
+
+  @@id([CompanyCode, BranchCode, StaffID])
+  @@index([CompanyCode, BranchCode, UserID], name: "IDX_Staff_UserID")
+  @@map("APP_MAST_Staff")
+}
+
+model APP_MAST_StaffActionLog {
+  CompanyCode         Int
+  BranchCode          Int
+  LogID               BigInt    @default(autoincrement())
+  StaffID             Int
+  ActionType          String    @db.VarChar(50) // 'LOGIN', 'LOGOUT', 'CREATE', 'UPDATE', 'DELETE', 'VIEW', 'EXPORT', 'CUSTOM'
+  ActionDescription   String?   @db.Text
+  ActionModule        String?   @db.VarChar(100) // Which module/page the action was performed in
+  ActionData          Json?     // Store detailed action data in JSON format
+  IPAddress           String?   @db.VarChar(50)
+  UserAgent           String?   @db.Text
+  PerformedByUserID   String?   @db.VarChar(10) // The user who performed the action
+  PerformedByUserName String?   @db.VarChar(100)
+  ActionTimestamp     DateTime  @default(now())
+  IsSuccessful        Boolean   @default(true)
+  ErrorMessage        String?   @db.Text
+  Duration            Int?      // Duration in milliseconds
+
+  // Relations
+  staff APP_MAST_Staff @relation(fields: [CompanyCode, BranchCode, StaffID], references: [CompanyCode, BranchCode, StaffID], onDelete: Cascade)
+
+  @@id([CompanyCode, BranchCode, LogID])
+  @@index([CompanyCode, BranchCode, StaffID], name: "IDX_StaffActionLog_StaffID")
+  @@index([ActionType], name: "IDX_StaffActionLog_ActionType")
+  @@index([ActionTimestamp(sort: Desc)], name: "IDX_StaffActionLog_ActionTimestamp")
+  @@index([PerformedByUserID], name: "IDX_StaffActionLog_PerformedByUser")
+  @@map("APP_MAST_StaffActionLog")
+}
+
+model APP_MAST_BankAccounts {
+  CompanyCode       Int
+  BranchCode        Int
+  BankAccountID     BigInt    @default(autoincrement())
+  BankName          String    @db.VarChar(100)
+  AccountNumber     String    @db.VarChar(50)
+  AccountHolderName String?   @db.VarChar(100)
+  IFSCCode          String?   @db.VarChar(20)
+  BranchName        String?   @db.VarChar(100)
+  AccountType       String?   @db.VarChar(20)
+  LedgerAccCode     BigInt?
+  LedgerAccName     String?   @db.VarChar(200)
+  IsActive          Boolean   @default(true)
+  createdid         String?   @db.VarChar(10)
+  createddate       DateTime?
+  updatedid         String?   @db.VarChar(10)
+  updateddate       DateTime?
+
+  @@id([CompanyCode, BranchCode, BankAccountID])
+  @@map("APP_MAST_BankAccounts")
+}
+
+model app_mast_parametermasteritems {
+  companycode               Int
+  branchcode                Int
+  parametermasterid         BigInt
+  parameteritemid           BigInt                    @default(autoincrement())
+  productid                 Int
+  itemdescription           String?                   @db.VarChar(200)
+  itemquantity              Int?                      @default(1)
+  itemrate                  Decimal?                  @db.Decimal(14, 2)
+  isincluded                String?                   @default("Y") @db.Char(1)
+  displayorder              Int?
+  activeflag                String?                   @default("Y") @db.Char(1)
+  createdid                 String?                   @db.VarChar(10)
+  createddate               DateTime?                 @default(now()) @db.Timestamp(6)
+  updatedid                 String?                   @db.VarChar(10)
+  updateddate               DateTime?                 @default(now()) @db.Timestamp(6)
+  app_mast_parametermasters app_mast_parametermasters @relation(fields: [companycode, branchcode, parametermasterid], references: [companycode, branchcode, parametermasterid], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([companycode, branchcode, parametermasterid, parameteritemid])
+  @@index([companycode, branchcode, activeflag], map: "idx_parametermasteritems_active")
+  @@index([companycode, branchcode, productid], map: "idx_parametermasteritems_product")
+}
+
+model app_mast_parametermasters {
+  companycode                   Int
+  branchcode                    Int
+  parametermasterid             BigInt                          @default(autoincrement())
+  parametercode                 String                          @db.VarChar(50)
+  parametername                 String                          @db.VarChar(200)
+  parameterdescription          String?                         @db.VarChar(500)
+  category                      String?                         @db.VarChar(50)
+  baseprice                     Decimal?                        @db.Decimal(14, 2)
+  defaultquantity               Int?                            @default(1)
+  displayorder                  Int?
+  activeflag                    String?                         @default("Y") @db.Char(1)
+  createdid                     String?                         @db.VarChar(10)
+  createddate                   DateTime?                       @default(now()) @db.Timestamp(6)
+  updatedid                     String?                         @db.VarChar(10)
+  updateddate                   DateTime?                       @default(now()) @db.Timestamp(6)
+  app_mast_parametermasteritems app_mast_parametermasteritems[]
+
+  @@id([companycode, branchcode, parametermasterid])
+  @@unique([companycode, branchcode, parametercode])
+  @@index([companycode, branchcode, activeflag], map: "idx_parametermasters_active")
+  @@index([companycode, branchcode, category], map: "idx_parametermasters_category")
+}

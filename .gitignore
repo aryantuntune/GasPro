@@ -1,0 +1,118 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Temporary folders
+tmp/
+temp/
+
+logs
+dev-debug.log
+# Dependency directories
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# OS specific
+
+# Task files
+# tasks.json
+# tasks/
+
+# Temporary and utility files
+*.ps1
+*.bat
+*.sql
+*.csv
+*.http
+nul
+output.txt
+temp-part1.txt
+
+# Python utility scripts (not part of backend)
+/*.py
+extract-tables.ps1
+extract_tables.py
+extract_all_tables.py
+fix-*.py
+generate_prisma_schema.py
+add-*.py
+
+# Documentation files (temporary)
+/*.md
+!README.md
+
+# Extracted data files
+all-tables.json
+extracted-tables.json
+extracted-tables.txt
+
+# Test and setup scripts
+check-*.js
+test-*.ps1
+run-setup.ps1
+setup-*.sql
+setup-*.bat
+setup-*.ps1
+
+# Generated Prisma files
+backend/src/generated/
+
+# Claude and Cursor directories
+.claude/
+.cursor/
+.taskmaster/
+
+# Database files
+*.db
+*.sqlite
+
+# Gas Pro offline reference
+Gas Pro offline reference doc/
